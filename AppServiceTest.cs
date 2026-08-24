@@ -57,7 +57,7 @@ internal class AppServiceTest
     }
 
     [GameTask(
-        "In resource group 'projProd', create a Windows App Service plan in the Azure Southeast Asia region with SKU tier 'Dynamic' and SKU name 'Y1', and tag it 'key'='AppServicePlan'. " +
+        "In resource group 'projProd', create a Windows App Service plan in the Azure " + Constants.Location1DisplayName + " region with SKU tier 'Dynamic' and SKU name 'Y1', and tag it 'key'='AppServicePlan'. " +
         "Create a Function App resource in the same resource group and tag it 'key'='FunctionApp'.",
     10, 20, 1)]
     [Test]
@@ -77,7 +77,7 @@ internal class AppServiceTest
     [Test]
     public void Test03_AppServicePlanSettings()
     {
-        Assert.AreEqual("southeastasia", appServicePlan!.Data.Location.ToString());
+        Assert.AreEqual(Constants.Location1, appServicePlan!.Data.Location.ToString());
         Assert.AreEqual("Dynamic", appServicePlan.Data.Sku?.Tier);
         Assert.AreEqual("Y1", appServicePlan.Data.Sku?.Name);
         Assert.AreEqual("Windows", appServicePlan.Data.IsReserved == true ? "Linux" : "Windows");
@@ -85,14 +85,14 @@ internal class AppServiceTest
     #pragma warning restore CS0618
 
     [GameTask(
-        "Configure the Function App in the Azure Southeast Asia region for Azure Functions v4 and Node.js 16 by setting FUNCTIONS_EXTENSION_VERSION='~4', FUNCTIONS_WORKER_RUNTIME='node', and WEBSITE_NODE_DEFAULT_VERSION='~16'. " +
+        "Configure the Function App in the Azure " + Constants.Location1DisplayName + " region for Azure Functions v4 and Node.js 16 by setting FUNCTIONS_EXTENSION_VERSION='~4', FUNCTIONS_WORKER_RUNTIME='node', and WEBSITE_NODE_DEFAULT_VERSION='~16'. " +
         "Set WEBSITE_RUN_FROM_PACKAGE to a URL that starts with https://{logicStorageAccountName}.blob.core.windows.net/code/ and ends with app.zip. " +
         "Set StorageConnectionAppSetting and WEBSITE_CONTENTAZUREFILECONNECTIONSTRING to connection strings beginning with DefaultEndpointsProtocol=https;AccountName={logicStorageAccountName};AccountKey= for the Storage account tagged 'usage'='logic'.",
 5, 20)]
     [Test]
     public void Test04_FunctionAppSettings()
     {
-        Assert.AreEqual("southeastasia", functionApp!.Data.Location.ToString());
+        Assert.AreEqual(Constants.Location1, functionApp!.Data.Location.ToString());
         var appSettings = GetAppSettings(functionApp);
         Assert.AreEqual("~4", appSettings["FUNCTIONS_EXTENSION_VERSION"]);
         Assert.AreEqual("node", appSettings["FUNCTIONS_WORKER_RUNTIME"]);

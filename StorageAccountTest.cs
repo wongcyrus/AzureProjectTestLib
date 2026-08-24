@@ -100,13 +100,13 @@ internal class StorageAccountTest
     }
 
     [GameTask(
-        "Configure the Storage account tagged 'usage'='logic' in the Azure Southeast Asia region with Hot access tier, StorageV2 kind, Standard_LRS SKU, and public blob access enabled.",
+        "Configure the Storage account tagged 'usage'='logic' in the Azure " + Constants.Location1DisplayName + " region with Hot access tier, StorageV2 kind, Standard_LRS SKU, and public blob access enabled.",
         2, 20)]
     [Test]
     public void Test03_StorageAccountSettings()
     {
         Assert.IsNotNull(storageAccount, "StorageAccount Plans with tag {usage:logic}.");
-        Assert.AreEqual("southeastasia", storageAccount?.Data.Location.ToString());
+        Assert.AreEqual(Constants.Location1, storageAccount?.Data.Location.ToString());
         Assert.AreEqual("Hot", storageAccount?.Data.AccessTier?.ToString());
         Assert.AreEqual("StorageV2", storageAccount?.Data.Kind.ToString());
         Assert.AreEqual("Standard_LRS", storageAccount?.Data.Sku.Name.ToString());
@@ -114,13 +114,13 @@ internal class StorageAccountTest
     }
 
     [GameTask(
-        "Configure the Storage account tagged 'usage'='StaticWeb' in the Azure East Asia region with Hot access tier, StorageV2 kind, Standard_LRS SKU, and public blob access enabled. " +
+        "Configure the Storage account tagged 'usage'='StaticWeb' in the Azure " + Constants.Location2DisplayName + " region with Hot access tier, StorageV2 kind, Standard_LRS SKU, and public blob access enabled. " +
         "Enable static website hosting so its root returns exactly 'This is index page.' and a missing page returns HTTP 404 with the body exactly 'This is error page.'.", 2, 30)]
     [Test]
     public async Task Test04_WebStorageAccountSettings()
     {
         Assert.IsNotNull(webStorageAccount, "Static Web StorageAccount Plans with tag {usage:StaticWeb}.");
-        Assert.AreEqual("eastasia", webStorageAccount!.Data.Location.ToString());
+        Assert.AreEqual(Constants.Location2, webStorageAccount!.Data.Location.ToString());
         Assert.AreEqual("Hot", webStorageAccount.Data.AccessTier?.ToString());
         Assert.AreEqual("StorageV2", webStorageAccount.Data.Kind.ToString());
         Assert.AreEqual("Standard_LRS", webStorageAccount.Data.Sku.Name.ToString());

@@ -37,7 +37,7 @@ internal class ApplicationInsightTest
     }
 
     [GameTask(
-    "Create an Application Insights component in the Azure East Asia region with application type 'other', 30-day data retention, and tag 'key'='ApplicationInsights'.",
+    "Create an Application Insights component in the Azure " + Constants.Location2DisplayName + " region with application type 'other', 30-day data retention, and tag 'key'='ApplicationInsights'.",
     3, 10, 1)]
     [Test]
     public void Test01_AppServicePlanWithTag()
@@ -49,7 +49,7 @@ internal class ApplicationInsightTest
     [Test]
     public void Test02_AppServicePlanSettings()
     {
-        Assert.AreEqual(AzureLocation.EastAsia.ToString(), applicationInsight!.Data.Location.ToString());
+        Assert.AreEqual(Constants.Location2, applicationInsight!.Data.Location.ToString());
         Assert.AreEqual("other", applicationInsight.Data.ApplicationType?.ToString().ToLowerInvariant());
         Assert.AreEqual(30, applicationInsight.Data.RetentionInDays);
     }

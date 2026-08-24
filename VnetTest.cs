@@ -13,16 +13,16 @@ namespace AzureProjectTestLib;
 public class VnetTests
 {
     [GameTask(
-        "Create VNet 'projVnet1Prod' in the Azure Southeast Asia region with first address prefix '10.0.0.0/16', and VNet 'projVnet2Prod' in the Azure East Asia region with first address prefix '10.1.0.0/16'.",
+        "Create VNet 'projVnet1Prod' in the Azure " + Constants.Location1DisplayName + " region with first address prefix '10.0.0.0/16', and VNet 'projVnet2Prod' in the Azure " + Constants.Location2DisplayName + " region with first address prefix '10.1.0.0/16'.",
         2, 10, 1)]
     [Test]
     public void Test01_Have2VnetsIn2Regions()
     {
         using var scope = new TestScope();
         Assert.IsNotNull(scope.Vnet1);
-        Assert.AreEqual("southeastasia", scope.Vnet1.Location.ToString());
+        Assert.AreEqual(Constants.Location1, scope.Vnet1.Location.ToString());
         Assert.IsNotNull(scope.Vnet2);
-        Assert.AreEqual("eastasia", scope.Vnet2.Location.ToString());
+        Assert.AreEqual(Constants.Location2, scope.Vnet2.Location.ToString());
     }
 
     [GameTask(1)]

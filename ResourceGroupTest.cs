@@ -27,7 +27,7 @@ internal class ResourceGroupTest
         rg = (await subscription.GetResourceGroups()!.GetAsync(Constants.ResourceGroupName)).Value.Data;
     }
 
-    [GameTask("Create a resource group named 'projProd' in the Azure East Asia region.", 2, 10, 1)]
+    [GameTask("Create a resource group named 'projProd' in the Azure " + Constants.Location2DisplayName + " region.", 2, 10, 1)]
     [Test]
     public void Test01_ResourceGroupExist()
     {
@@ -38,6 +38,6 @@ internal class ResourceGroupTest
     [Test]
     public void Test02_ResourceGroupLocation()
     {
-        Assert.AreEqual(AzureLocation.EastAsia, rg!.Location);
+        Assert.AreEqual(Constants.Location2, rg!.Location.ToString());
     }
 }

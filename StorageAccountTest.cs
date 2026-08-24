@@ -114,7 +114,7 @@ internal class StorageAccountTest
     }
 
     [GameTask(
-        "Configure the Storage account tagged 'usage'='StaticWeb' in the Azure " + Constants.Location2DisplayName + " region with Hot access tier, StorageV2 kind, Standard_LRS SKU, and public blob access enabled. " +
+        "Configure the Storage account tagged 'usage'='StaticWeb' in the Azure " + Constants.Location2DisplayName + " region with Hot access tier, StorageV2 kind, and Standard_LRS SKU. " +
         "Enable static website hosting so its root returns exactly 'This is index page.' and a missing page returns HTTP 404 with the body exactly 'This is error page.'.", 2, 30)]
     [Test]
     public async Task Test04_WebStorageAccountSettings()
@@ -124,7 +124,6 @@ internal class StorageAccountTest
         Assert.AreEqual("Hot", webStorageAccount.Data.AccessTier?.ToString());
         Assert.AreEqual("StorageV2", webStorageAccount.Data.Kind.ToString());
         Assert.AreEqual("Standard_LRS", webStorageAccount.Data.Sku.Name.ToString());
-        Assert.IsTrue(webStorageAccount.Data.AllowBlobPublicAccess ?? false);
 
         var webContainerResponse = webStorageAccount
             .GetBlobService()

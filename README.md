@@ -10,5 +10,5 @@ git clone --recurse-submodules \
   https://github.com/wongcyrus/AzureAutomaticGradingEngine_Assignments
 ```
 
-New hidden grading logic belongs in the private replacement package, not in
-this repository.
+Keep this repository limited to grading requirements that are intentionally
+public to students.
